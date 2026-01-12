@@ -1,6 +1,5 @@
 import { useEffect } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
-import './assets/styles/global.css'
 import './App.css'
 
 // Importar páginas

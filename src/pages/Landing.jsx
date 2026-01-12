@@ -14,11 +14,11 @@ function Landing() {
   ];
 
   const events = [
-    'https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800&h=600&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=800&h=600&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=600&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=800&h=600&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=800&h=600&fit=crop&q=80'
+    'https://images.unsplash.com/photo-1578632767115-351597cf2477?w=800&h=600&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1613376023733-0a73315d9b06?w=800&h=600&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1578632292335-df3abbb0d586?w=800&h=600&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1612036782180-6f0b6cd846fe?w=800&h=600&fit=crop&q=80',
+    'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?w=800&h=600&fit=crop&q=80'
   ];
 
   return (
