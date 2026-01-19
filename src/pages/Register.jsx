@@ -1,23 +1,55 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import { createUserWithEmailAndPassword } from 'firebase/auth';
+import { auth } from '../firebase/firebase';
 import './Register.css';
 
 function Register() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setError('');
+    
     if (password !== confirmPassword) {
-      alert('Las contraseñas no coinciden');
+      setError('Las contraseñas no coinciden');
       return;
     }
-    // Simulación de registro (sin backend)
-    console.log('Register:', email, password);
-    alert('¡Registro exitoso! Ahora puedes iniciar sesión.');
-    navigate('/login');
+
+    if (password.length < 6) {
+      setError('La contraseña debe tener al menos 6 caracteres');
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      await createUserWithEmailAndPassword(auth, email, password);
+      alert('¡Registro exitoso! Ahora puedes iniciar sesión.');
+      navigate('/login');
+    } catch (error) {
+      console.error('Error al registrar:', error);
+      switch (error.code) {
+        case 'auth/email-already-in-use':
+          setError('Este correo electrónico ya está registrado');
+          break;
+        case 'auth/invalid-email':
+          setError('Correo electrónico inválido');
+          break;
+        case 'auth/weak-password':
+          setError('La contraseña es muy débil');
+          break;
+        default:
+          setError('Error al crear la cuenta. Intenta nuevamente.');
+      }
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -25,6 +57,8 @@ function Register() {
       <div className="register-container">
         <h1>Crear Cuenta</h1>
         <p className="register-subtitle">Únete a la comunidad de ASOESFOT</p>
+        
+        {error && <div className="error-message">{error}</div>}
         
         <form onSubmit={handleSubmit}>
           <div className="form-group">
@@ -63,7 +97,9 @@ function Register() {
             />
           </div>
           
-          <button type="submit">Registrarse</button>
+          <button type="submit" disabled={loading}>
+            {loading ? 'Registrando...' : 'Registrarse'}
+          </button>
         </form>
         
         <p className="register-footer">

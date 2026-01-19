@@ -1,18 +1,49 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import { signInWithEmailAndPassword } from 'firebase/auth';
+import { auth } from '../firebase/firebase';
 import './Login.css';
 
 function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Simulación de login (sin backend)
-    console.log('Login:', email, password);
-    alert('¡Inicio de sesión exitoso!');
-    navigate('/dashboard');
+    setError('');
+    setLoading(true);
+
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      alert('¡Inicio de sesión exitoso!');
+      navigate('/dashboard');
+    } catch (error) {
+      console.error('Error al iniciar sesión:', error);
+      switch (error.code) {
+        case 'auth/user-not-found':
+          setError('No existe una cuenta con este correo electrónico');
+          break;
+        case 'auth/wrong-password':
+          setError('Contraseña incorrecta');
+          break;
+        case 'auth/invalid-email':
+          setError('Correo electrónico inválido');
+          break;
+        case 'auth/invalid-credential':
+          setError('Credenciales inválidas. Verifica tu correo y contraseña');
+          break;
+        case 'auth/too-many-requests':
+          setError('Demasiados intentos fallidos. Intenta más tarde');
+          break;
+        default:
+          setError('Error al iniciar sesión. Intenta nuevamente.');
+      }
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -20,6 +51,8 @@ function Login() {
       <div className="login-container">
         <h1>Iniciar Sesión</h1>
         <p className="login-subtitle">Ingresa a tu cuenta de ASOESFOT</p>
+        
+        {error && <div className="error-message">{error}</div>}
         
         <form onSubmit={handleSubmit}>
           <div className="form-group">
@@ -46,7 +79,9 @@ function Login() {
             />
           </div>
           
-          <button type="submit">Ingresar</button>
+          <button type="submit" disabled={loading}>
+            {loading ? 'Ingresando...' : 'Ingresar'}
+          </button>
         </form>
         
         <div className="divider">O</div>
